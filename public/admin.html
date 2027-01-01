@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - TanvirCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="/" class="logo">TanvirCart Admin</a></header>
+  <div class="auth">
+    <form id="add-form">
+      <h2>Add Product</h2>
+      <input name="name" placeholder="Name" required>
+      <input name="description" placeholder="Description">
+      <input name="price" type="number" min="1" placeholder="Price" required>
+      <input name="stock" type="number" min="0" placeholder="Stock" required>
+      <select name="category_id" id="categories"></select>
+      <input name="image" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" required>
+      <button>Add Product</button>
+      <p class="msg" id="msg"></p>
+    </form>
+  </div>
+  <main>
+    <h2>Products</h2>
+    <div id="products"></div>
+    <h2>Orders</h2>
+    <div id="orders"></div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

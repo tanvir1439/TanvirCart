@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - TanvirCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="/" class="logo">TanvirCart</a></header>
+  <main>
+    <h2 id="result"></h2>
+    <a href="/">Back to shop</a>
+  </main>
+  <script>
+    const ok = new URLSearchParams(location.search).get('status') === 'success';
+    document.getElementById('result').textContent = ok ? 'Payment successful!' : 'Payment was not completed.';
+    if (ok) localStorage.removeItem('bag');
+  </script>
+</body>
+</html>

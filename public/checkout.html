@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - TanvirCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="/" class="logo">TanvirCart</a></header>
+  <div class="auth">
+    <div class="box">
+      <h2>Your Bag</h2>
+      <div id="items"></div>
+      <p>Delivery: ৳80</p>
+      <h3 id="total"></h3>
+    </div>
+    <form id="order-form">
+      <h2>Delivery Details</h2>
+      <input name="phone" placeholder="Mobile number" maxlength="20" required>
+      <input name="address" placeholder="Full address" maxlength="255" required>
+      <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+<label><input type="radio" name="payment" value="online"> Online Payment (bKash, Nagad, Card)</label>
+      <button>Place Order</button>
+      <p class="msg" id="msg"></p>
+    </form>
+  </div>
+  <script src="checkout.js"></script>
+</body>
+</html>

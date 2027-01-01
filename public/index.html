@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TanvirCart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">TanvirCart</a>
+   <nav>
+  <a href="#products">Shop</a>
+  <a href="#ask">Ask AI</a>
+  <a href="checkout.html">Bag (<span id="bag-count">0</span>)</a>
+  <a href="login.html" id="account">Login</a>
+</nav>
+  </header>
+
+  <section class="hero">
+    <p class="small">WINTER COLLECTION</p>
+    <h1>Warmth, finely made.</h1>
+    <p>Shawls, panjabis and everyday essentials.</p>
+    <a href="#products" class="gold-btn">Shop the Collection</a>
+  </section>
+
+  <form class="ask" id="ask">
+  <h2>Search Products</h2>
+  <input type="search" id="search" placeholder="panjabi, watch, bag..." aria-label="Search products">
+  <select id="category" aria-label="Category">
+    <option value="">All</option>
+    <option>Men</option>
+    <option>Women</option>
+    <option>Home &amp; Living</option>
+    <option>Electronics</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+
+  <main id="products">
+    <h2>Picked for You</h2>
+    <div id="grid" class="grid">Loading...</div>
+  </main>
+
+  <footer>TanvirCart · Secure payment · Cash on delivery</footer>
+  <script src="app.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
