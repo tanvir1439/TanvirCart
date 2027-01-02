@@ -143,3 +143,104 @@ body:has(#result) main a { display: inline-block; background: #14231D; color: #f
 #review-form textarea:focus { outline: 2px solid #D9BC7C; }
 .r-submit { height: 48px; background: linear-gradient(135deg, #14231D, #2E5A45); border: 0; }
 @media (prefers-reduced-motion: reduce) { .reviews[open] { animation: none; } }
+
+/* ---------- Product card design ---------- */
+main { background: #F7F5F0; }
+.grid { gap: 24px; }
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid #E7E3DA; border-radius: 16px; overflow: hidden; padding-bottom: 14px; transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(20, 35, 29, .16); border-color: #D9BC7C; }
+
+.card .photo { height: 280px; overflow: hidden; background: #F1EEE6; }
+.card .photo img { transition: transform .4s; }
+.card:hover .photo img { transform: scale(1.06); }
+
+.card h3 { margin: 14px 14px 4px; font-size: 19px; }
+.card p { flex: 1; margin: 0 14px 12px; font-size: 13px; line-height: 1.5; }
+.card .row { padding: 0 14px; gap: 8px; }
+.card .row strong { font-size: 20px; color: #8A6420; }
+.card .row button { height: 40px; padding: 0 16px; border-radius: 22px; }
+.card .row button:hover { background: #D9BC7C; border-color: #D9BC7C; color: #14231D; }
+
+.card .review-link { width: auto; margin: 12px 14px 0; height: 36px; border: 0; border-top: 1px solid #EEEAE0; background: transparent; color: #5A625D; font-weight: 500; }
+.card .review-link::before { content: "★ "; color: #E0A100; }
+.card .review-link:hover { color: #14231D; background: #FFF6DF; border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card .photo img { transition: none; }
+}
+
+/* ---------- Home: header, banner, search ---------- */
+html { scroll-padding-top: 80px; }
+body:has(.hero) header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+body:has(.hero) .logo { font-weight: 700; letter-spacing: 1px; }
+body:has(.hero) nav { gap: 8px; flex-wrap: wrap; }
+body:has(.hero) nav a { padding: 8px 16px; border-radius: 22px; transition: background .2s; }
+body:has(.hero) nav a:hover { background: #F5EBD2; }
+body:has(.hero) nav #account { background: #14231D; color: #fff; }
+
+.hero { position: relative; overflow: hidden; min-height: 460px; padding-bottom: 120px; background: radial-gradient(circle at 75% 20%, #35604A 0, transparent 45%), linear-gradient(120deg, #0E1A15, #1E3A2D); }
+.hero > * { position: relative; z-index: 1; }
+.hero h1 { max-width: 600px; }
+.gold-btn { border-radius: 30px; box-shadow: 0 8px 22px rgba(217,188,124,.35); transition: transform .2s; }
+.gold-btn:hover { transform: translateY(-3px); }
+
+@media (min-width: 900px) {
+  .hero::after { content: ""; position: absolute; top: 40px; bottom: 70px; right: 8%; width: 330px; background: url('/images/panjabi-1.webp') center top / cover; border-radius: 180px 180px 16px 16px; border: 3px solid #D9BC7C; box-shadow: 0 20px 45px rgba(0,0,0,.45); }
+}
+
+.ask { position: relative; z-index: 2; margin: -55px 6% 30px; background: #fff; border: 0; border-radius: 60px; padding: 20px 28px; box-shadow: 0 18px 40px rgba(20,35,29,.18); }
+.ask input, .ask select { border: 1px solid #E0DCD0; border-radius: 30px; background: #F7F5F0; padding: 0 20px; }
+.ask input:focus, .ask select:focus { outline: 2px solid #D9BC7C; }
+.ask button { border-radius: 30px; padding: 0 34px; }
+
+@media (max-width: 700px) {
+  .ask { border-radius: 22px; }
+  body:has(.hero) header { position: static; }
+}
+
+/* ---------- Logo ---------- */
+body:has(.hero) .logo { display: flex; align-items: center; font-family: Marcellus, serif; font-size: 32px; color: #14231D; }
+body:has(.hero) .logo::before { content: "🛍"; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: 10px; font-size: 22px; border-radius: 12px; background: linear-gradient(135deg, #14231D, #2E5A45); box-shadow: 0 6px 14px rgba(20,35,29,.3); }
+.logo span { font-style: italic; background: linear-gradient(90deg, #B8862B, #E2C378); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 4px; }
+body:has(.hero) .logo:hover::before { transform: rotate(-8deg) scale(1.08); }
+
+/* ---------- Menu ---------- */
+body:has(.hero) nav { align-items: center; gap: 6px; padding: 6px; background: #F5F4F0; border: 1px solid #E7E3DA; border-radius: 40px; }
+body:has(.hero) nav a { display: flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 30px; font-weight: 600; font-size: 14px; transition: background .2s, color .2s, transform .2s; }
+body:has(.hero) nav a:hover { background: #14231D; color: #fff; transform: translateY(-2px); }
+
+nav a[href="#products"]::before { content: "🛒"; }
+nav a[href="#ask"]::before { content: "✨"; }
+nav a[href="#contact"]::before { content: "📞"; }
+nav a[href="checkout.html"]::before { content: "🛍"; }
+nav #account::before { content: "👤"; }
+
+#bag-count { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 20px; background: #D9BC7C; color: #14231D; font-size: 12px; text-align: center; }
+
+body:has(.hero) nav #account { background: linear-gradient(135deg, #B8862B, #E2C378); color: #14231D; box-shadow: 0 6px 14px rgba(184,134,43,.35); }
+body:has(.hero) nav #account:hover { background: #14231D; color: #fff; }
+
+@media (max-width: 700px) {
+  body:has(.hero) nav { border-radius: 18px; justify-content: center; }
+  body:has(.hero) nav a { padding: 8px 10px; }
+}
+
+/* ---------- Bigger menu ---------- */
+body:has(.hero) nav a { font-size: 18px; padding: 12px 22px; gap: 10px; }
+nav a::before { font-size: 22px; }
+#bag-count { min-width: 26px; font-size: 15px; }
+
+@media (max-width: 900px) {
+  body:has(.hero) nav a { font-size: 15px; padding: 8px 12px; }
+  nav a::before { font-size: 18px; }
+}
+
+/* ---------- Bigger logo ---------- */
+body:has(.hero) .logo { font-size: 46px; letter-spacing: 1px; line-height: 1; text-shadow: 0 3px 8px rgba(20,35,29,.18); }
+body:has(.hero) .logo::before { width: 60px; height: 60px; margin-right: 14px; font-size: 30px; border-radius: 18px; border: 2px solid #D9BC7C; }
+.logo span { font-weight: 700; text-shadow: none; filter: drop-shadow(0 3px 4px rgba(184,134,43,.35)); }
+
+@media (max-width: 700px) {
+  body:has(.hero) .logo { font-size: 32px; }
+  body:has(.hero) .logo::before { width: 44px; height: 44px; font-size: 22px; }
+}
