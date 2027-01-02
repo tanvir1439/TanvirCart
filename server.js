@@ -8,6 +8,7 @@ const authRoutes = require('./authRoutes');
 const orderRoutes = require('./orderRoutes');
 const adminRoutes = require('./adminRoutes');
 const aiRoutes = require('./aiRoutes');
+const reviewRoutes = require('./reviewRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +36,7 @@ app.use('/api', authRoutes);
 app.use('/api', orderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api', aiRoutes);
+app.use('/api', reviewRoutes);
 
 app.get('/api/products', async (req, res) => {
   try {

@@ -46,6 +46,9 @@ function productCard(p) {
   row.append(make('strong', '', '৳' + Number(p.price).toLocaleString('en-IN')), button);
 
   card.append(photo, make('h3', '', p.name), make('p', '', p.description), row);
+  const reviewButton = make('button', 'review-link', 'Reviews');
+reviewButton.addEventListener('click', () => openReviews(p));
+card.append(reviewButton);
   return card;
 }
 
