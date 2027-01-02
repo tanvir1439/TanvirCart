@@ -88,3 +88,12 @@ body:has(#add-form) .line input, body:has(#add-form) .line select { height: 36px
 /* Payment result */
 body:has(#result) main { max-width: 460px; margin: 70px auto; background: #fff; border-radius: 14px; padding: 44px; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
 body:has(#result) main a { display: inline-block; background: #14231D; color: #fff; padding: 12px 26px; border-radius: 8px; }
+
+.site-footer { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; background: #14231D; color: #D5DDD8; padding: 48px 6% 24px; }
+.site-footer > div { flex: 1 1 200px; }
+.site-footer h3, .site-footer h4 { margin: 0 0 12px; color: #D9BC7C; }
+.site-footer h3 { font-size: 26px; }
+.site-footer h4 { font-size: 18px; }
+.site-footer a { display: block; margin-bottom: 8px; }
+.site-footer a:hover { color: #D9BC7C; }
+.site-footer .copy { flex-basis: 100%; margin: 0; padding-top: 16px; border-top: 1px solid #2E4A3C; text-align: center; font-size: 13px; }
