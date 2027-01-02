@@ -244,3 +244,20 @@ body:has(.hero) .logo::before { width: 60px; height: 60px; margin-right: 14px; f
   body:has(.hero) .logo { font-size: 32px; }
   body:has(.hero) .logo::before { width: 44px; height: 44px; font-size: 22px; }
 }
+
+/* ---------- Logo আর menu এক লাইনে ---------- */
+body:has(.hero) header { flex-wrap: nowrap; justify-content: space-between; gap: 16px; padding: 12px 4%; }
+body:has(.hero) .logo { flex: none; font-size: 40px; }
+body:has(.hero) nav { flex-wrap: nowrap; gap: 2px; padding: 4px; white-space: nowrap; }
+body:has(.hero) nav a { font-size: 14px; padding: 8px 12px; gap: 6px; }
+nav a::before { font-size: 16px; }
+#bag-count { min-width: 20px; font-size: 12px; }
+
+/* bag icon রঙিন দেখাতে */
+body:has(.hero) .logo::before { content: "\1F6CD\FE0F"; }
+nav a[href="checkout.html"]::before { content: "\1F6CD\FE0F"; }
+
+@media (max-width: 900px) {
+  body:has(.hero) header { flex-wrap: wrap; justify-content: center; }
+  body:has(.hero) nav { flex-wrap: wrap; justify-content: center; }
+}
